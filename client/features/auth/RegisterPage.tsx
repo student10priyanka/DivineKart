@@ -4,11 +4,13 @@ import RegisterForm from "./RegisterForm";
 
 export default function RegisterPage() {
   return (
-    <Container>
-      <div className="grid lg:grid-cols-2 gap-12">
-        <AuthBanner />
-        <RegisterForm />
-      </div>
-    </Container>
+    <section className="pt-24 pb-16">
+      <Container>
+        <div className="grid lg:grid-cols-2 gap-12">
+          <AuthBanner />
+          <RegisterForm />
+        </div>
+      </Container>
+    </section>
   );
 }
