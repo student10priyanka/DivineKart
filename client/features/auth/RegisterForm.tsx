@@ -12,6 +12,7 @@ import {
   type RegisterFormData,
 } from "@/lib/validations/registerSchema";
 
+
 export default function RegisterForm() {
   const {
     register,
@@ -21,10 +22,35 @@ export default function RegisterForm() {
     resolver: zodResolver(registerSchema),
   });
 
-  function onSubmit(data: RegisterFormData) {
-    console.log(data);
-  }
+async function onSubmit(data: RegisterFormData) {
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        password: data.password,
+      }),
+    });
 
+    const result = await response.json();
+
+    if (result.success) {
+      alert("Registration Successful 🎉");
+      console.log(result);
+    } else {
+      alert(result.message);
+    }
+  } catch (error) {
+    console.error(error);
+    alert("Server Error");
+  }
+}
   return (
     <div className="rounded-2xl border border-gray-700 bg-black p-8 shadow-sm">
       <h1 className="mb-2 text-4xl font-bold text-white">
@@ -41,70 +67,50 @@ export default function RegisterForm() {
       >
         <div>
           <Input
-            label="Full Name"
-            placeholder="Enter your name"
-            {...register("name")}
-          />
-          {errors.name && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.name.message}
-            </p>
-          )}
+  label="Full Name"
+  placeholder="Enter your name"
+  {...register("name")}
+  error={errors.name?.message}
+/>
         </div>
 
         <div>
           <Input
-            label="Email"
-            type="email"
-            placeholder="Enter your email"
-            {...register("email")}
-          />
-          {errors.email && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.email.message}
-            </p>
-          )}
+  label="Email"
+  type="email"
+  placeholder="Enter your email"
+  {...register("email")}
+  error={errors.email?.message}
+/>
         </div>
 
         <div>
           <Input
-            label="Phone"
-            placeholder="9876543210"
-            {...register("phone")}
-          />
-          {errors.phone && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.phone.message}
-            </p>
-          )}
+  label="Phone"
+  placeholder="9876543210"
+  {...register("phone")}
+  error={errors.phone?.message}
+/>
         </div>
 
         <div>
           <Input
-            label="Password"
-            type="password"
-            placeholder="Enter password"
-            {...register("password")}
-          />
-          {errors.password && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.password.message}
-            </p>
-          )}
+  label="Password"
+  type="password"
+  placeholder="Enter password"
+  {...register("password")}
+  error={errors.password?.message}
+/>
         </div>
 
         <div>
           <Input
-            label="Confirm Password"
-            type="password"
-            placeholder="Confirm password"
-            {...register("confirmPassword")}
-          />
-          {errors.confirmPassword && (
-            <p className="mt-1 text-sm text-red-500">
-              {errors.confirmPassword.message}
-            </p>
-          )}
+  label="Confirm Password"
+  type="password"
+  placeholder="Confirm password"
+  {...register("confirmPassword")}
+  error={errors.confirmPassword?.message}
+/>
         </div>
 
         <Button type="submit">
