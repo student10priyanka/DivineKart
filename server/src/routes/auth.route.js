@@ -1,29 +1,21 @@
 const express = require("express");
-
 const router = express.Router();
 
-router.post("/login", (req, res) => {
-  const { email, password } = req.body;
+const {
+  register,
+  login,
+} = require("../controllers/auth.controllers");
 
+const protect = require("../middleware/auth.middleware");
+
+router.post("/register", register);
+router.post("/login", login);
+
+router.get("/me", protect, (req, res) => {
   res.json({
     success: true,
-    message: "Login API Working 🚀",
-    user: {
-      email,
-    },
-  });
-});
-
-router.post("/register", (req, res) => {
-  const { name, email } = req.body;
-
-  res.json({
-    success: true,
-    message: "Registration Successful 🎉",
-    user: {
-      name,
-      email,
-    },
+    message: "Protected Route Accessed",
+    user: req.user,
   });
 });
 
